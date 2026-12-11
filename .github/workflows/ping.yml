@@ -1,0 +1,11 @@
+name: keep-warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping proxy
+        run: curl -fsS -m 40 https://wans-chat.onrender.com/health || true
